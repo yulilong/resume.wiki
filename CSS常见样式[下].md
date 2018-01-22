@@ -48,7 +48,10 @@ background-position: 0 0;
 
 ```
 /*缩写格式*/
-background:bg-color bg-image position/bg-size bg-repeat bg-origin bg-clip bg-attachment initial|inherit;    
+background:{
+    bg-color bg-image position/bg-size；
+    bg-repeat bg-origin bg-clip bg-attachment initial|inherit;    
+}
 background: #f00 url(background.gif) no-repeat fixed 0 0;
 ```
 
