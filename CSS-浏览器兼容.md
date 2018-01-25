@@ -111,7 +111,7 @@ CSS Hack大致有3种表现形式，`CSS属性前缀法`、`选择器前缀法`�
 <![endif]–->
 ```
 ### 常见属性的兼容情况
-- `inline-block`: >=ie8
+- `inline-block`: >=ie8 IE8以上 `inline-block` 才生效
 - `min-width/min-height`: >=ie8
 - `:before,:after`: >=ie8
 - `div:hover`: >=ie7
