@@ -164,14 +164,26 @@ CSS Hack大致有3种表现形式，`CSS属性前缀法`、`选择器前缀法`�
 
 ### [html5shiv.js](https://github.com/aFarkas/html5shiv)
 ### [respond.js](https://github.com/scottjehl/Respond)
-### [css reset](https://segmentfault.com/a/1190000003021766)
-### [normalize.css](https://github.com/necolas/normalize.css)
-### [Modernizr](https://github.com/Modernizr/Modernizr)
+### [css reset](https://segmentfault.com/a/1190000003021766)    
+
+
+
+### [normalize.css](https://github.com/necolas/normalize.css)     
+
+修改浏览器样式修补，让各种浏览器样式保持统一。
+
+### [Modernizr](https://github.com/Modernizr/Modernizr)    
+
+Modernizr.js既能给老版本浏览器打补丁，又能保证新浏览器渐进增强的用户体验。    
+
 [参考文章](https://segmentfault.com/a/1190000003820989)
 
 ## 其他
 ### 如何调试老掉牙的 IE
-1. 安装虚拟机
+1. 安装虚拟机    
+
+老的浏览器是要在 window XP 上安装，推荐使用虚拟机安装调试。   
+
 2. 给元素添加border
 
 
