@@ -217,18 +217,237 @@ align-content的取值：
 | order       | 项目的排列顺序。数值越小，排列越靠前，默认为0                |
 | align-self  | 允许单个项目有与其他项目不一样的对齐方式，可覆盖`align-items`属性 |
 
-### lex-grow属性
+### flex-grow属性
+
+`flex-grow`属性定义项目的放大比例，默认为`0`，即如果存在剩余空间，也不放大。
+
+如果所有项目的`flex-grow`属性都为1，则它们将等分剩余空间（如果有的话）。如果一个项目的`flex-grow`属性为2，其他项目都为1，则前者占据的剩余空间将比其他项多一倍。
+
+下面的例子中只有第一个子元素设置了lex-grow属性，所以剩下的空间都分配给了第一个子元素。
 
 ```html
 <style>
     .parent { border: 1px solid red; display: flex; align-items: center; }
     .child { border: 1px solid green; }
     .child:nth-child(1) { flex-grow: 1; }
-  </style>
+</style>
 <div class="parent">
-  <div class="child">1</div>
-  <div class="child">2</div>
-  <div class="child">3</div>
+    <div class="child">1</div>
+    <div class="child">2</div>
+    <div class="child">3</div>
 </div>
 ```
+
+### flex-shrink属性
+
+`flex-shrink`属性定义了项目的缩小比例，默认为1，即如果空间不足，该项目将缩小。
+
+如果所有项目的`flex-shrink`属性都为1，当空间不足时，都将等比例缩小。如果一个项目的`flex-shrink`属性为0，其他项目都为1，则空间不足时，前者不缩小。
+
+负值对该属性无效。
+
+下面的例子中，第二个子元素缩放比例比第一个大，所以空间不足时，第二个收缩更多。
+
+```html
+<style>
+    .parent { border: 1px solid red; display: flex; width: 200px; }
+    .child { border: 1px solid green; }
+    .child:nth-child(1) { flex-shrink: 2 }
+    .child:nth-child(2) { flex-shrink: 3 }
+</style>
+<div class="parent">
+    <div class="child">1 111 111 he llo wor ld</div>
+    <div class="child">2 22 22 22 th an kss sss</div>
+    <div class="child">3 33333 ttt ttt</div>
+</div>
+```
+
+### flex-basis属性
+
+`flex-basis`属性定义了不限定宽度前，项目占据的主轴空间（main size）。浏览器根据这个属性，计算主轴是否有多余空间。它的默认值为`auto`，即项目的本来大小。
+
+在下面的例子中，设置了第一个子元素宽度为200px(在空间足够的情况下)，如果空间不足，则此设置无效。
+
+```html
+<style>
+    .parent { border: 1px solid red; display: flex;  }
+    .child { border: 1px solid green; }
+    .child:nth-child(1) { flex-basis: 200px; }
+  </style>
+  <div class="parent">
+    <div class="child">hello world</div>
+    <div class="child">2 22 22 22 th an kss sss</div>
+    <div class="child">3 33333 ttt ttt</div>
+  </div>
+```
+
+
+
+### flex属性
+
+`flex`属性是`flex-grow`, `flex-shrink` 和 `flex-basis`的简写，默认值为`0 1 auto`。后两个属性可选。
+
+该属性有两个快捷值：`auto` (`1 1 auto`) 和 none (`0 0 auto`)。
+
+建议优先使用这个属性，而不是单独写三个分离的属性，因为浏览器会推算相关值。
+
+
+
+### order属性
+
+IE8浏览器不支持这个属性。
+
+`order`属性定义项目的排列顺序。数值越小，排列越靠前，默认为0。
+
+下面的例子中，第一个子元素排到了最后面。
+
+```html
+<style>
+    .parent { border: 1px solid red; display: flex;  }
+    .child { border: 1px solid green; }
+    .child:nth-child(1) { order: 1 }
+</style>
+<div class="parent">
+    <div class="child">1111</div>
+    <div class="child">2222</div>
+    <div class="child">3333</div>
+</div
+```
+
+### align-self属性
+
+`align-self`属性允许单个项目有与其他项目不一样的对齐方式，可覆盖`align-items`属性。默认值为`auto`，表示继承父元素的`align-items`属性，如果没有父元素，则等同于`stretch`。
+
+该属性可能取6个值，除了auto，其他都与align-items属性完全一致。
+
+```css
+.item {
+  align-self: auto | flex-start | flex-end | center | baseline | stretch;
+}
+```
+
+下面的例子中，父元素设置了子元素垂直方向顶部对齐，但是可以单独在子元素中设置不遵守这个约定。
+
+```html
+<style>
+    .parent { border: 1px solid red; display: flex; 
+        align-items: flex-start; }
+    .child { border: 1px solid green;  width: 50px;}
+    .child:nth-child(3) { align-self: flex-end; }
+</style>
+<div class="parent">
+    <div class="child">111 <br> 1111 <br> 11 <br></div>
+    <div class="child">2222 <br> 22</div>
+    <div class="child">3333</div>
+</div>
+```
+
+
+
+## 使用flex编写的一些布局
+
+### 手机页面布局(toobar + main + tabs)
+
+上面是header头部，中间是main主内容，下面是footer， header和footer固定， 中间出现滚动条。
+
+```html
+<style>
+    * { margin: 0; padding: 0;  box-sizing: border-box; }
+    ul { list-style: none;}
+    .container { height: 100vh; border: 1px solid;
+        display: flex; flex-direction: column;
+    }
+    header { height: 100px;  background: #ddd; border: 1px solid red; }
+    main { flex-grow: 1; overflow: auto; }
+    footer > ul { display: flex; height: 100px; }
+    footer > ul > li { background: red; width: 25%; border: 1px solid blue; }
+</style>
+<div class="container">
+    <header>头部内容</header>
+    <main>
+        <p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p>
+        <p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p>
+        <p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p>
+        <p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p>
+        <p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p><p>内容</p>
+    </main>
+    <footer>
+        <ul>
+            <li>菜单</li><li>菜单</li><li>菜单</li><li>菜单</li>
+        </ul>
+    </footer>
+</div>
+<!-- http://js.jirengu.com/pinug/6/edit?html,output -->
+```
+
+
+
+### 产品列表(ul>li*9)
+
+九宫格列表：
+
+```html
+<style>
+    * { margin: 0; padding: 0;  box-sizing: border-box; }
+    ul { list-style: none; border: 1px solid; width: 350px; margin: auto;
+        display: flex; flex-wrap: wrap; justify-content: space-around;
+    }
+    ul > li { border: 1px solid red; width: 100px; height: 100px; margin: 10px 0; }
+</style>
+<ul>
+    <li></li><li></li><li></li>
+    <li></li><li></li><li></li>
+    <li></li><li></li><li></li>
+</ul>
+<!-- http://js.jirengu.com/semuz/2/edit -->
+```
+
+
+
+### PC页面布局
+
+上面是头部，下面是footer，中间main分三列显示。
+
+```html
+<style>
+    header,footer{ border: 1px solid; height: 100px; background: #ddd; }
+    .content { display: flex; }
+    .content > aside { width: 60px; background: #444; }
+    .content > main { height: 400px; background: red; flex: 1;
+    }
+    .content > nav { width: 60px; background: green; }
+</style>
+<header></header>
+<div class="content">
+    <aside id=asidel></aside>
+    <main></main>
+    <nav></nav>
+</div>
+<footer></footer>
+<!-- http://js.jirengu.com/nuqif/5/edit -->
+```
+
+### 完美居中
+
+父元素高度固定， 子元素宽高不确定， 水平垂直居中。
+
+```html
+<style>
+    .parent {
+        height: 400px; border: 1px solid;
+        background: #ddd;
+        display: flex; justify-content: center;
+        align-items: center;
+    }
+    .child {border: 1px solid red;}
+</style>
+<div class="parent">
+    <div class="child">
+        dsadasdsa
+    </div>
+</div>
+<!-- http://js.jirengu.com/kosam/2/edit?html,output -->
+```
+
+
 
