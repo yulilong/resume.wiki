@@ -80,9 +80,7 @@ node server.js
    server.listen(3000)
    ```
 
-   **注：**`__dirname`是nodeJS的全局变量
-
-   [Node.js 全局对象](http://www.runoob.com/nodejs/nodejs-global-object.html)
+   **注：**变量`__dirname`是获取当前文件的路径，是nodeJS的全局变量,详情参考：[Node.js 全局对象](http://www.runoob.com/nodejs/nodejs-global-object.html)
 
    ​
 
