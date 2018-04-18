@@ -278,6 +278,8 @@ inner.innerText		// "hello world"
 
 // 返回元素的HTML结构: innerHTML
 inner.innerHTML		// " <span>hello</span> <span>world</span> "
+
+http://js.jirengu.com/norav/2/edit?html,css,output
 ```
 
 
@@ -298,5 +300,9 @@ append()是Chrome新出来的属性， 兼容性不好
 
 [Node MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Node)
 
+[DOM概述 MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Document_Object_Model/Introduction)
+
 [Document MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Document)
+
+[饥人谷课件 DOM](http://book.jirengu.com/fe/%E5%89%8D%E7%AB%AF%E5%9F%BA%E7%A1%80/Javascript/dom.html)
 
