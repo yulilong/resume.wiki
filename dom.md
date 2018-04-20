@@ -97,6 +97,11 @@ document.compatMode的返回值：
 | innerText                                | 可写属性，返回元素内包含的文本内容 |
 | innerHTML                                | 可写属性，返回元素的HTML结构       |
 
+```html
+// id、style就是标签的属性， cont是属性的值
+<div id="cont" style="border: 1px solid;">
+```
+
 
 
 
@@ -115,9 +120,9 @@ document.compatMode的返回值：
 
 ### 获取页面宽高
 
-| document.body.clientHeight      | 获取body元素的高度：内容区域                            |
+| document.body.clientHeight      | 获取body元素的高度：内容区域 减去滚动条                 |
 | ------------------------------- | ------------------------------------------------------- |
-| document.body.clientWidth       | 获取body元素的宽度：内容区域(W3C标准盒模型)             |
+| document.body.clientWidth       | 获取body元素的宽度：内容区域 减去滚动条                 |
 | document.body.offsetHeight      | 获取body元素的高度：内容+padding+boder，(IE盒模型)      |
 | document.body.offsetWidth       | 获取body元素的宽度：内容+padding+boder                  |
 | document.body.scrollHeight      | 元素滚动内容的总长度,如果没有滚动条： 等于 clientHeight |
