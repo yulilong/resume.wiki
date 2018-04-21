@@ -122,7 +122,7 @@ document.compatMode的返回值：
 
 | document.body.clientHeight      | 获取body元素的高度：内容区域 减去滚动条                 |
 | ------------------------------- | ------------------------------------------------------- |
-| document.body.clientWidth       | 获取body元素的宽度：内容区域 减去滚动条                 |
+| document.body.clientWidth       | 获取body元素的宽度： content + padding 减去滚动条       |
 | document.body.offsetHeight      | 获取body元素的高度：内容+padding+boder，(IE盒模型)      |
 | document.body.offsetWidth       | 获取body元素的宽度：内容+padding+boder                  |
 | document.body.scrollHeight      | 元素滚动内容的总长度,如果没有滚动条： 等于 clientHeight |
