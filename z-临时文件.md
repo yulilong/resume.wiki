@@ -7,3 +7,8 @@ http://api.jirengu.com/getWeather.php
 api.douban.com/v2/movie/top250
 
 http://api.douban.com/v2/movie/top250
+
+
+
+[深入理解javascript之typeof和instanceof](https://blog.csdn.net/mevicky/article/details/50353881)
+
