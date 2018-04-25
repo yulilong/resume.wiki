@@ -189,9 +189,74 @@ $('#button').on('click', o.f);
 
 为了解决this不定问题，可以使用一些方法对this进行绑定，也就是固定this指向，减少不确定性。
 
+## 4. 绑定this的方法
+
+this的动态切换，为JavaScript带来了巨大的灵活性，但也使得编程变得困难和模糊。
+
+有时需要把this固定下来，免得出现意外情况。
+
+JavaScript提供了call、apply、bind三个方法来切换/固定this的指向。
+
+### 4.1 Function.prototype.call()
+
+函数实例的call方法，可以指定函数内部this的指向(函数执行时所在的作用域)，然后在指定的作用域中，调用该函数。
+
+- call方法会立即执行函数
+
+
+- `call`方法的参数，应该是一个对象。如果参数为空、`null`和`undefined`，则默认传入全局对象。
+- call方法第一个参数如果是原始类型，则会自动转成对应的包装对象，然后传入call方法中
+- `call`方法还可以接受多个参数,第一个参数就是`this`所要指向的那个对象，后面的参数则是函数调用时所需的参数。
+- `call`方法的一个应用是调用对象的原生方法。
+
+```javascript
+var n = 123;
+var obj = { n: 456 };
+function a() { console.log(this.n); }
+a.call() 		// 123
+a.call(null) 	// 123
+a.call(undefined) // 123
+a.call(window) 	// 123
+a.call(obj) 	// 456
+var f = function () { return this; };
+// 传入了原始类型，自动转为对象。
+f.call(5)		// Number {5}
+
+var obj = {};
+obj.hasOwnProperty('toString') // false
+// 覆盖掉继承的 hasOwnProperty 方法
+obj.hasOwnProperty = function () { return true; };
+obj.hasOwnProperty('toString') // true
+// 将hasOwnProperty方法的原始定义放到obj对象上执行，这样无论obj上有没有同名方法，都不会影响结果。
+Object.prototype.hasOwnProperty.call(obj, 'toString') // false
+```
 
 
 
+### 4.2 Function.prototype.apply()
+
+`apply`方法的作用与`call`方法类似，也是改变`this`指向，然后再调用该函数。唯一的区别就是，它接收一个数组作为函数执行时的参数。
+
+`apply`方法的第一个参数也是`this`所要指向的那个对象，如果设为`null`或`undefined`，则等同于指定全局对象。第二个参数则是一个数组，该数组的所有成员依次作为参数，传入原函数。原函数的参数，在`call`方法中必须一个个添加，但是在`apply`方法中，必须以数组形式添加。
+
+```javascript
+function f(x, y){ console.log(x + y); }
+f.call(null, 1, 1) 		// 2
+f.apply(null, [1, 1]) 	// 2
+```
+
+利用apply使用数组作为函数参数这一点可以做一些事情：
+
+- 找出数组最大元素
+
+  JS不提供找数组最大元素的函数，使用Math.max和apply方法，就可以返回数组的最大元素：
+
+  ```javascript
+  var a = [8, 3, 4, 15, 400];
+  Math.max.apply(null, a) // 400
+  ```
+
+  ​
 
 ## 参考资料
 
