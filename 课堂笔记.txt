@@ -657,3 +657,21 @@ zhuanlan.zhihu.com/p/28466291
 
 
 http://book.jirengu.com/fe/前端进阶/Node/node入门.html
+
+
+
+
+
+
+
+------
+
+2018-04-24（周二） npm包发布，开发命令行工具
+
+
+
+卸载 自己开发的npm包： npm unpublish
+
+天气APIkey
+
+study_javascript_in_jirengu.com
