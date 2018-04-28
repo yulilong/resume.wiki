@@ -251,12 +251,74 @@ f.apply(null, [1, 1]) 	// 2
 
   JS不提供找数组最大元素的函数，使用Math.max和apply方法，就可以返回数组的最大元素：
 
+- 将数组的空元素变为undefined
+
+  空元素与`undefined`的差别在于，数组的`forEach`方法会跳过空元素，但是不会跳过`undefined`。因此，遍历内部元素的时候，会得到不同的结果。
+
+- 转换类似数组的对象
+
+  这个方法起作用的前提是，被处理的对象必须有`length`属性，以及相对应的数字键。
+
   ```javascript
   var a = [8, 3, 4, 15, 400];
   Math.max.apply(null, a) // 400
+  Array.apply(null, ['a', ,'b'])	// [ 'a', undefined, 'b' ]
+  Array.prototype.slice.apply({0: 1, length: 1}) // [1]
   ```
 
-  ​
+
+### 4.3 Function.prototype.bind() 
+
+bind方法用于将函数体内的this绑定到某个对象，然后返回一个新函数。
+
+```javascript
+var d = new Date();
+d.getTime() // 1524842071860
+var print = d.getTime;
+print() // Uncaught TypeError: this is not a Date object.
+var print = d.getTime.bind(d);
+print() // 1524842071860
+```
+
+上面的例子中getTime方法内部的this绑定了Data对象的实例，所以会报错，使用bind方法将`getTime`方法内部的`this`绑定到`d`对象，这时就可以安全地将这个方法赋值给其他变量了。
+
+也可以绑到其他对象上：
+
+```javascript
+var counter = {
+  count: 0,
+  add: function () { this.count++; }
+};
+var fun = counter.add.bind(counter);
+fun();
+counter.count // 1
+
+var counter = {
+  count: 0,
+  inc: function () { this.count++; }
+};
+var obj = { count: 100 };
+var func = counter.inc.bind(obj);
+func();
+obj.count // 101
+```
+
+`bind`还可以接受更多的参数，将这些参数绑定原函数的参数。
+
+```javascript
+var add = function (x, y) { return x * this.m + y * this.n; }
+var obj = { m: 2, n: 2 };
+var newAdd = add.bind(obj, 5);
+newAdd(5) // 20
+```
+
+上面代码中，`bind`方法除了绑定`this`对象，还将`add`函数的第一个参数`x`绑定成`5`，然后返回一个新函数`newAdd`，这个函数只要再接受一个参数`y`就能运行了。
+
+如果`bind`方法的第一个参数是`null`或`undefined`，等于将`this`绑定到全局对象，函数运行时`this`指向顶层对象（浏览器为`window`）。
+
+
+
+  
 
 ## 参考资料
 
