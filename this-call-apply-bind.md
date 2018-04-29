@@ -34,7 +34,7 @@ var A = {
 };
 var name = 'huawei'
 var tmp = A.say;
-tmp()
+tmp()	// hello huawei
 ```
 
 在JavaScript语言中，一切皆对象，运行环境也是对象，所以函数都是在某个对象之中运行，this就是函数运行时所在的对象(环境)。
@@ -316,7 +316,54 @@ newAdd(5) // 20
 
 如果`bind`方法的第一个参数是`null`或`undefined`，等于将`this`绑定到全局对象，函数运行时`this`指向顶层对象（浏览器为`window`）。
 
+#### 4.3.1 使用bind方法注意事项
 
+
+
+1. bind方法不执行函数，会返回一个新函数
+
+   由于bind方法每次返回一个新函数，所以有的地方需要注意：如监听事件的时候，如果需要取消绑定，那么就需要把bind返回的函数赋值给一个变量，然后在绑定：
+
+   ```javascript
+   var listener = o.m.bind(o);
+   element.addEventListener('click', listener);	// 绑定事件
+   element.removeEventListener('click', listener);	// 取消绑定
+   ```
+
+2. 回调函数使用bind解决this指向问题
+
+   回调函数中如果有this，那么执行回调函数后，this的指向就会改变，可使用bind方法将this绑定：
+
+   ```javascript
+   var counter = {
+     count: 0,
+     inc: function () { this.count++; }
+   };
+   function callIt(callback) { callback(); }
+   callIt(counter.inc.bind(counter));
+   counter.count // 1
+   ```
+
+   上面代码中，`callIt`方法会调用回调函数。这时如果直接把`counter.inc`传入，调用时`counter.inc`内部的`this`就会指向全局对象。使用`bind`方法将`counter.inc`绑定`counter`以后，就不会有这个问题，`this`总是指向`counter`。
+
+   还有在数组中方法中的回调函数this指向也会改变：
+
+   ```javascript
+   var obj = {
+     name: '张三', times: [1, 2, 3],
+     print: function () {
+       this.times.forEach(function (n) { console.log(this.name); });
+     }
+   };
+   obj.print()	// 什么也没有， 数组回调函数里面的this指向Window
+
+   obj.print = function () {
+     this.times.forEach(function (n) { console.log(this.name); }.bind(this));
+   };
+   obj.print()	// 张三
+   ```
+
+   `obj.print`内部`this.times`的`this`是指向`obj`的，这个没有问题。但是，`forEach`方法的回调函数内部的`this.name`却是指向全局对象，导致没有办法取到值。可通过bind绑定。
 
   
 
