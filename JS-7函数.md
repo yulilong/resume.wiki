@@ -99,3 +99,59 @@ function h() { console.log('2'); }
 h() // 1 函数已经声明提前了，所以此处还是赋值的函数
 ```
 
+
+
+- 不能在条件语句中声明函数
+
+  由于存在函数名的提升，所以在条件语句中声明的函数在外面执行可能不会报错(chrome 浏览器会报错)。
+
+  要达到在条件语句中定义函数的目的，只有使用函数表达式。 
+
+  ```javascript
+  if (false) { function x() {} }
+  f() // 不报错	经测试chrome浏览器开发者工具报错
+  // chrome:Uncaught ReferenceError: f is not defined
+  
+  if (false) { var f = function () {}; }
+  f() // undefined chrome:TypeError: f is not a function
+  ```
+
+
+
+## 2. 函数的属性和方法
+
+### 2.1 name属性
+
+- name属性返回函数的名字
+- 如果是通过变量赋值定义的函数，那么name属性返回变量名
+- 如果变量赋值的是一个具名函数，那么返回function关键字之后的那个函数名
+- name属性的一个用处：获取参数函数的名字
+
+```javascript
+function f1() {}
+f1.name // "f1"
+var f2 = function () {};
+f2.name // "f2"
+var f3 = function myName() {};
+f3.name // 'myName'
+
+var myFunc = function () {};
+function test(f) { console.log(f.name); }
+test(myFunc) // myFunc
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 参考资料
+
+[函数 阮一峰](http://javascript.ruanyifeng.com/grammar/function.html)

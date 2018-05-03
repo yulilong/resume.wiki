@@ -691,3 +691,27 @@ https://webpack.js.org/
 
 
 http://book.jirengu.com/jirengu-inc/js-works/
+
+
+
+
+
+
+
+
+
+------
+
+2018-05-03（周四）浏览器缓存
+
+
+
+简述浏览器缓存是如何控制的
+
+https://zhuanlan.zhihu.com/p/23299600
+
+Nginx etag 计算
+
+实现效果
+
+http://book.jirengu.com/jirengu-inc/js-works/
