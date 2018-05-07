@@ -29,5 +29,25 @@
    </body>
    ```
 
-   
 
+
+
+## webpack 中引入jQuery插件
+
+1. 在项目中添加jQuery依赖：`npm install jquery --save-dev`
+
+2. 在webpack配置文件的插件中添加如下代码：
+
+   ```
+   plugins: [
+           new webpack.ProvidePlugin({ 
+               $:"jquery", 
+               jQuery:"jquery", 
+               "window.jQuery":"jquery" 
+           })
+       ]
+   ```
+
+3. 直接在JS代码中使用：`var $ct = $(".img-ct");`
+
+参考链接： https://yq.aliyun.com/ziliao/138017
