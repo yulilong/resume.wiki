@@ -551,7 +551,17 @@ jQuery有两种操作
 1，选择一个选择进行操作
 2.直接执行一些方法
 
+---------------------------------------------
+2018-04-03 晚上直播 (周二) jQuery 事件、动画
 
+天气参数接口
+study_javascript_in_jirengu.com
+
+http://weixin.jiregu.com/weather?key=study_javascript_in_jirengu.com
+天气参数接口
+
+dribbble.com
+https://dribbble.com/search?q=weather
 
 
 
@@ -621,7 +631,7 @@ fn.call(undefined, a, b)	// this 是Windows
 http://jsbin.com/pedicowaki/edit?js,console,output
 
 轮播范例：
-http://book.jirengu.com/jirengu-inc/js-works
+http://book.jirengu.com/jirengu-inc/js-works       在 carousel 里面
 
 ---------------------------------------------
 2018-04-19（周四）promise 图片懒加载  瀑布流布局 木桶布局
