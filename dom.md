@@ -1,4 +1,8 @@
-## 什么是DOM？
+[TOC]
+
+
+
+## 1. 什么是DOM？
 
 文档对象模型:**Document Object Model (DOM)**是HTML和XML文档的编程接口。
 
@@ -14,11 +18,11 @@
 
 
 
-## document对象常用方法
+## 2. document对象常用方法
 
 
 
-### 属性
+### 2.1 属性
 
 | 属性                  | 描述                                                         |
 | --------------------- | ------------------------------------------------------------ |
@@ -46,9 +50,9 @@ document.compatMode的返回值：
 >
 > CSS1Compat：严格模式，添加了DOCTYPE
 
-### 方法
+### 2.2 方法
 
-### open、write、close
+#### 2.2.1 open、write、close
 
 | 方法             | 描述                                               |
 | ---------------- | -------------------------------------------------- |
@@ -59,7 +63,7 @@ document.compatMode的返回值：
 
 
 
-#### 查找元素
+#### 2.2.2 查找元素
 
 | 方法(document.function)       | 说明                                                     |
 | ----------------------------- | -------------------------------------------------------- |
@@ -70,7 +74,7 @@ document.compatMode的返回值：
 | getElementsByTagName("p");    | 所有指定标签的元素, HTMLCollection                       |
 | getElementsByName("x")        | 选择有name属性的HTML元素，如form、img等，( NodeList格式) |
 
-#### 创建元素
+#### 2.2.3 创建元素
 
 
 | createElement("div")     | 生成HTML元素节点，参数： 元素的标签名 |
@@ -78,7 +82,7 @@ document.compatMode的返回值：
 | createTextNode("Hello")  | 生成文本节点， 参数： 文本节点的内容  |
 | createDocumentFragment() | 生成一个DocumentFragment对象          |
 
-#### 修改、删除、clone元素
+#### 2.2.4 修改、删除、clone元素
 
 | appendChild()                                                | 元素子节点末尾添加元素 |
 | ------------------------------------------------------------ | ---------------------- |
@@ -87,7 +91,7 @@ document.compatMode的返回值：
 | parentNode.removeChild(childNode)                            | 删除元素               |
 | node.cloneNode(true)                                         | 克隆元素               |
 
-#### 属性操作
+#### 2.2.5 属性操作
 
 | node.getAttribute('id')                  | 获取元素的attribute值              |
 | ---------------------------------------- | ---------------------------------- |
@@ -106,9 +110,9 @@ document.compatMode的返回值：
 
 
 
-## dom使用方式
+## 3. dom使用方式
 
-### 修改元素样式
+### 3.1 修改元素样式
 
 | document.querySelector('p').style.color = 'red' | 修改元素 style 属性              |
 | ----------------------------------------------- | -------------------------------- |
@@ -118,7 +122,7 @@ document.compatMode的返回值：
 | nodeBox.classList.remove('active')              | 删除 class                       |
 | nodeBox.classList.toggle('active')              | 切换 class(有就删除，没有就添加) |
 
-### 获取页面宽高
+### 3.2 获取页面宽高
 
 | document.body.clientHeight      | 获取body元素的高度：内容区域 减去滚动条                 |
 | ------------------------------- | ------------------------------------------------------- |
@@ -130,15 +134,15 @@ document.compatMode的返回值：
 | window.innerHeigh               | 窗口的高度                                              |
 | element.getBoundingClientRect() | 获取元素在视窗中的位置                                  |
 
-## HTMLCollection 和 NodeList
+## 4. HTMLCollection 和 NodeList
 
 NodeList 对象代表一个有顺序的节点列表，HTMLCollection 是一个接口，表示 HTML 元素的集合，它提供了可以遍历列表的方法和属性
 
 
 
-## 使用例子
+## 5. 使用例子
 
-### 属性
+### 5.1 属性
 
 ```javascript
 // 以https://www.baidu.com/网站为例,  打开浏览器开发者工具，在Console里面测试。
@@ -152,7 +156,7 @@ document.compatMode		// "CSS1Compat"
 document.location		// Location {replace: ƒ, assign: ƒ, href: "https://www.baid...
 ```
 
-### open、write、close方法
+### 5.2 open、write、close方法
 
 
 ```javascript
@@ -166,7 +170,7 @@ document.write("测试");  // undefined , 此时页面之前的内容清空， �
 ```
 
 
-### 用于测试的页面代码
+### 5.3 用于测试的页面代码
 
 ```html
 <style>
@@ -193,7 +197,7 @@ document.write("测试");  // undefined , 此时页面之前的内容清空， �
 
 
 
-### 查找元素
+### 5.4 查找元素
 
 ```javascript
 document.querySelector(".test")			// <div class="test">test1</div>
@@ -209,7 +213,7 @@ tmp = document.querySelectorAll(".test")[1].querySelector('.son')
 // <div class="son">son</div>
 ```
 
-### 创建元素
+### 5.5 创建元素
 
 ```javascript
 // 创建一个节点,这个节点还在内存中，还没有应用到页面上
@@ -241,9 +245,59 @@ cl = only.cloneNode(false)
 only.append(cl)
 ```
 
+### 5.5 JS动态添加元素
+
+- **innerHTML**
+
+  ```html
+  <style>
+      .co { color: red; }
+  </style>
+  <div id="box"></div>
+  <script>
+      var box = document.getElementById("box");
+      box.innerHTML = "<p class=co>这是p标签</p>";
+  </script>
+  ```
+
+  生成30条数据
+
+  ```html
+  <style>.one {color: red} .tt{margin-top: 50px;}</style>
+  <div id="container"></div>
+  <script>
+      window.onload = function () {
+          var str='';
+          for(var i=0; i<30 ;i++){
+              var r = parseInt(Math.random()*100); //随机生成一个数字
+              str += '<div class="one">'+r+'</div>'; //拼接str
+              // 特殊的需求
+              if (10 === i) { str += '<div class="one tt">'+r+'特殊的</div>'; }
+          }
+          document.getElementById('container').innerHTML=str;
+      }
+  </script>
+  ```
+
+  
+
+- **document.createElement()**
+
+  ```html
+  <div id="box"></div>
+  <script>
+    var box = document.getElementById("box");
+    var li = document.createElement("li"); //创建一个li标签
+    li.innerHTML = "123";  //给li标签赋值
+    box.appendChild(li);  //将创建好的li标签追加到box标签中
+  </script>
+  ```
+
+  
 
 
-### 属性操作
+
+### 5.6 属性操作
 
 
 
@@ -274,7 +328,7 @@ t1.attributes
 
 
 
-### innerText、innerHTML
+### 5.7 innerText、innerHTML
 
 ```javascript
 var inner = document.getElementById('inner')
@@ -291,7 +345,7 @@ http://js.jirengu.com/norav/2/edit?html,css,output
 
 
 
-## 兼容性
+## 6. 兼容性
 
 append()是Chrome新出来的属性， 兼容性不好
 
