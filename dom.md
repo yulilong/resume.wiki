@@ -127,12 +127,18 @@ document.compatMode的返回值：
 | document.body.clientHeight      | 获取body元素的高度：内容区域 减去滚动条                 |
 | ------------------------------- | ------------------------------------------------------- |
 | document.body.clientWidth       | 获取body元素的宽度： content + padding 减去滚动条       |
-| document.body.offsetHeight      | 获取body元素的高度：内容+padding+boder，(IE盒模型)      |
-| document.body.offsetWidth       | 获取body元素的宽度：内容+padding+boder                  |
+| document.body.offsetHeight      | 获取body元素的高度：content+padding+boder，(IE盒模型)   |
+| document.body.offsetWidth       | 获取body元素的宽度：content+padding+boder               |
 | document.body.scrollHeight      | 元素滚动内容的总长度,如果没有滚动条： 等于 clientHeight |
 | document.body.scrollTop         | 滚动的高度                                              |
 | window.innerHeigh               | 窗口的高度                                              |
 | element.getBoundingClientRect() | 获取元素在视窗中的位置                                  |
+
+![](http://ww1.sinaimg.cn/large/005M7QYPly1fj8v93smtqj30bf06vgm6.jpg)
+
+![](http://ww1.sinaimg.cn/large/005M7QYPly1fj8v8kad8yj30bf06vaan.jpg)
+
+
 
 ## 4. HTMLCollection 和 NodeList
 
@@ -279,7 +285,6 @@ only.append(cl)
   </script>
   ```
 
-  
 
 - **document.createElement()**
 
@@ -293,7 +298,6 @@ only.append(cl)
   </script>
   ```
 
-  
 
 
 
